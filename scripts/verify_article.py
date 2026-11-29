@@ -23,6 +23,9 @@ BANNED = [
     "moreover", "landscape", "crucial", "as an ai", "in conclusion",
     "in this tutorial i will walk you through",
     "in this tutorial i walk through the whole setup",
+    # Ramtin's rule, 29 Nov 2026: the em dash is the clearest AI tell.
+    # Never in any English sentence written for him. Period, comma, or colon.
+    "—",
 ]
 REQUIRED_FM = ["title:", "date:", "slug:", "categories:", "youtube_id:",
                "description:"]
