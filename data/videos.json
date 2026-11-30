@@ -5,7 +5,7 @@
     "description": "In this video, I'll show you how to run an OpenConnect VPN server on MikroTik RouterOS 7 using an ocserv Docker container, and connect to it using Cisco Secure Client (AnyConnect).\n\nMikroTik already supports VPN protocols like WireGuard, OpenVPN, and SSTP. But running ocserv gives us another option: an SSL VPN server compatible with Cisco AnyConnect clients that can operate over TLS on TCP port 443.\n\nWe'll deploy a custom ocserv Docker image directly on MikroTik RouterOS, configure the container networking, set up a Let's Encrypt TLS certificate, and configure NAT and routing for VPN clients.\n\nI'll also demonstrate the connection using Cisco Secure Client on macOS, verify the VPN's public IP address, and troubleshoot issues encountered during the setup.\n\n📖 **Step-by-step Guide & RouterOS Commands:**\nhttps://ramtin.zone/posts/mikrotik-ocserv-openconnect-vpn-container/\n\n🐳 **ocserv Docker Image for MikroTik:**\nhttps://hub.docker.com/r/ramtiin/mikrotik-ocserv\n\n🎥 **New to MikroTik Containers?**\n\nWatch my previous tutorial on hosting a website using an Nginx container on MikroTik, including container networking, domain configuration, and HTTPS.\n\nHost Your Website on MikroTik with Nginx Container + Domain & HTTPS 🔥\nhttps://youtu.be/GHJFKlAn0ZY\n\n**Topics Covered:**\n• OpenConnect VPN and Cisco AnyConnect compatibility\n• Running ocserv as a container on MikroTik RouterOS 7\n• Container networking with Bridge and VETH interfaces\n• Let's Encrypt SSL/TLS certificate configuration\n• Docker image deployment, mounts, and environment variables\n• TCP/UDP port 443 forwarding and NAT configuration\n• VPN client routing and full-tunnel internet access\n• Connecting with Cisco Secure Client (AnyConnect)\n• Connection testing and troubleshooting\n\n#MikroTik #OpenConnect #RouterOS",
     "upload_date": "20261112",
     "duration": 1410,
-    "view_count": 393,
+    "view_count": 394,
     "like_count": 3,
     "uploader": "Ramtin Tech Zone",
     "channel_id": "UCd_1KGo_C1ijG7Y3fUI2B6w",
@@ -2539,7 +2539,7 @@
     "id": "qiIFvBpTU_E",
     "title": "MikroTik Hotspot Setup: Captive Portal for Guest Wi-Fi",
     "description": "",
-    "view_count": 114,
+    "view_count": 109,
     "duration": 643,
     "upload_date": null
   }
