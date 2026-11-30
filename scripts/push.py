@@ -60,12 +60,37 @@ def collect_files():
     return files
 
 
+def fetch_repo_videos_json(branch):
+    """Overwrite the local data/videos.json with the repo copy.
+
+    The file is owned by the daily sync workflow in GitHub Actions: it
+    refreshes the YouTube view counts there every day. A local push must
+    never overwrite it with the stale local copy. That is exactly what
+    happened 21-30 Nov 2026: the local file froze at CMR 8,500 while the
+    repo had 15,000, and every local push re-clobbered the fresh value,
+    so the live site showed 8.5K for 9 days. Fetch first; if the fetch
+    fails, abort the push rather than push stale counts.
+    """
+    try:
+        got = api("GET", f"/repos/{REPO}/contents/data/videos.json?ref={branch}")
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            print("no data/videos.json in repo yet -- keeping local copy")
+            return
+        raise
+    raw = base64.b64decode(got["content"]).decode()
+    target = SITE / "data" / "videos.json"
+    target.write_text(raw)
+    print(f"refreshed local data/videos.json from repo@{branch}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--message", default="Initial site: migrated WordPress content + generator")
     ap.add_argument("--branch", default="main")
     args = ap.parse_args()
 
+    fetch_repo_videos_json(args.branch)
     files = collect_files()
     print(f"{len(files)} files to push")
 

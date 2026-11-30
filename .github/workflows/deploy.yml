@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Backstop: rebuild daily even if the sync workflow's deploy trigger
+    # ever fails, so refreshed view counts reach the site within a day.
+    # Sync usually finishes around noon UTC; 15:00 UTC is after it.
+    - cron: "0 15 * * *"
 
 permissions:
   contents: read

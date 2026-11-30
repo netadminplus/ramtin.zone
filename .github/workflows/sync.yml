@@ -34,11 +34,23 @@ jobs:
         run: |
           python scripts/refresh_views.py
       - name: Commit and push if changed
+        id: commit
         run: |
           git config user.name "ramtin.zone sync"
           git config user.email "sync@ramtin.zone"
           git add -A
-          git diff --cached --quiet || git commit -m "Sync new YouTube videos [auto]"
-          git push
-          # The push triggers the Deploy workflow, which rebuilds and
-          # publishes the site to GitHub Pages.
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Sync new YouTube videos [auto]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Trigger site deploy
+        # Pushes made with GITHUB_TOKEN do not trigger other workflows, so
+        # the Deploy workflow never ran after a sync commit and the refreshed
+        # view counts never reached the live site (Nov 2026: counts froze at
+        # the 21 Nov values for 9 days). Trigger it explicitly; the push
+        # above alone does not rebuild the site.
+        if: steps.commit.outputs.changed == 'true'
+        run: gh workflow run deploy.yml

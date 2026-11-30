@@ -20,10 +20,16 @@ Videos that left the playlist (removed/private) are left untouched, never
 deleted — a missing playlist entry is not proof the video is gone.
 
 Runs in GitHub Actions from the daily sync workflow (see
-.github/workflows/sync.yml) right after sync.py, so the counts refresh
-every morning and the push triggers the Deploy rebuild. The workflow step
-uses continue-on-error: a YouTube bot-check must never block the
-new-video sync; the old counts simply stay for another day.
+.github/workflows/sync.yml) right after sync.py. The workflow commits the
+refreshed counts and then triggers the Deploy workflow explicitly with
+`gh workflow run deploy.yml`: a push made with GITHUB_TOKEN does not
+trigger other workflows, so without that step the new counts never reach
+the live site (Nov 2026: counts froze at the 21 Nov values for 9 days
+because of exactly that gap, plus local pushes overwriting the file).
+GitHub runs the scheduled job late in the day (around noon UTC), so the
+site picks up fresh counts in the afternoon, not in the morning. Local
+pushes never overwrite this file: push.py fetches the repo copy before
+building the tree.
 
 Local run:  python3 scripts/refresh_views.py
 (yt-dlp must be on PATH; locally: PATH=~/workspace/bin:$PATH)
