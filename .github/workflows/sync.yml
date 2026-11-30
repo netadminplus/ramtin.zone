@@ -56,4 +56,8 @@ jobs:
         # the 21 Nov values for 9 days). Trigger it explicitly; the push
         # above alone does not rebuild the site.
         if: steps.commit.outputs.changed == 'true'
+        env:
+          # gh is not authenticated by default on the runner; without this
+          # the command fails even with actions:write permission.
+          GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml
