@@ -8,6 +8,9 @@ on:
 
 permissions:
   contents: write
+  # `gh workflow run deploy.yml` needs this: without it the trigger step
+  # fails with a 403 and the refreshed counts never reach the live site.
+  actions: write
 
 jobs:
   sync:
