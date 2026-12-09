@@ -190,8 +190,12 @@ a.page-link:hover { border-color: var(--color-accent); color: var(--color-accent
    and center. Without this a 768px portrait rendered ~740px wide in the
    780px narrow column and dominated the page. QR codes keep their own
    240px width attribute and are unaffected. Post bodies are NOT capped
-   here — tutorial screenshots stay full-width. */
-.page .article-body img { max-width: var(--max-width-page-image); margin: var(--space-2) auto; }
+   here — tutorial screenshots stay full-width. The min() keeps the 480px
+   cap on desktop but also caps at the container on narrow screens: a
+   fixed 480px max-width overrode the global img max-width: 100% (higher
+   specificity) and pushed 768px/1024px photos 140px past a 360px phone,
+   causing horizontal scroll and the zoomed-out look. */
+.page .article-body img { max-width: min(var(--max-width-page-image), 100%); margin: var(--space-2) auto; }
 .article-body code {
   background: var(--color-surface-2); border: 1px solid var(--color-border);
   padding: 2px 6px; border-radius: var(--radius-sm); font-size: 0.88em;
@@ -366,8 +370,14 @@ body.links-standalone .site-footer { display: none; }
   body { font-size: var(--font-size-base); }
   .card-grid, .card-grid.small { grid-template-columns: 1fr; }
   .repo-grid { grid-template-columns: 1fr; }
-  .site-nav a { padding: var(--space-2); font-size: var(--font-size-md); }
-  .header-inner { gap: var(--space-2); }
+  /* Header must fit a 360px phone: logo (34px) + nav (5 links) did not
+     fit the 320px content box and stuck 7px past the viewport on every
+     page. Tighter link padding saves ~40px; wrapping is the safety net
+     for very narrow screens so nothing can overflow. Single-row widths
+     keep the 64px header via min-height. */
+  .site-nav a { padding: var(--space-2) var(--space-1); font-size: var(--font-size-md); }
+  .header-inner { gap: var(--space-2); flex-wrap: wrap; height: auto; min-height: var(--header-height); }
+  .site-nav { flex-wrap: wrap; }
   .logo-text { display: none; }
   .hero { padding: var(--space-12) 0 var(--space-8); }
   .search-box { margin-left: 0; width: 100%; }
